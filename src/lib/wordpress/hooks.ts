@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchAllWordPressPosts, fetchWordPressPageBySlug, fetchWordPressPostBySlug } from "./client";
 import { getWordPressReadConfig } from "./config";
-import { applyTeamPositions } from "./teamOrder";
+import { applyTeamPositions, compareTeamMemberIndex } from "./teamOrder";
 import type { TeamMember } from "./types";
 import { isWordPressEventPost, mapWordPressPostToEvent } from "./mappers";
 import { localNewsletters } from "@/data/newsletters";
@@ -68,7 +68,9 @@ export const useWordPressTeamQuery = () => useQuery({
     const members = filterWordPressPostsByCategory(await fetchAllWordPressPosts(config), "smc-team")
       .map((post) => ({ id: post.id, member: mapWordPressPostToTeamMember(post) }))
       .filter((entry): entry is { id: number; member: TeamMember } => entry.member !== null);
-    return applyTeamPositions(members, (entry) => entry.id).map((entry) => entry.member);
+    return applyTeamPositions(members, (entry) => entry.id)
+      .map((entry) => entry.member)
+      .sort(compareTeamMemberIndex);
   },
 });
 export const useWordPressEventsQuery = () => useQuery({

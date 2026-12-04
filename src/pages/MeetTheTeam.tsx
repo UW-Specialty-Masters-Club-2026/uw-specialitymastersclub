@@ -5,6 +5,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Linkedin, Globe, Camera } from "lucide-react";
 import { useWordPressTeamQuery } from "@/lib/wordpress/hooks";
+import { compareTeamMemberIndex } from "@/lib/wordpress/teamOrder";
 import type { TeamMember } from "@/lib/wordpress/types";
 
 const departments = [
@@ -34,7 +35,7 @@ const MeetTheTeam = () => {
   const [activeFilter, setActiveFilter] = useState<Department>("all");
   const { data: teamMembers = [], isLoading, isError } = useWordPressTeamQuery();
   const filteredMembers = activeFilter === "all"
-    ? [...teamMembers].sort((a, b) => departmentRank(a) - departmentRank(b)
+    ? [...teamMembers].sort((a, b) => compareTeamMemberIndex(a, b) || departmentRank(a) - departmentRank(b)
       || (a.departments.includes("leads") && b.departments.includes("leads") ? leadRoleRank(a) - leadRoleRank(b) : 0))
     : teamMembers.filter((member) => member.departments.includes(activeFilter));
 

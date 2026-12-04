@@ -88,6 +88,7 @@ export const mapWordPressPostToTeamMember = (post: WordPressPost): TeamMember | 
     website: marker.website || null,
     isPlaceholder: Boolean(marker.isPlaceholder),
     isHead: Boolean(marker.isHead),
+    index: Number.isFinite(marker.index) ? marker.index : undefined,
   };
 };
 

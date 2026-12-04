@@ -82,6 +82,7 @@ export type TeamMember = {
   website?: string|null;
   isPlaceholder: boolean;
   isHead?: boolean;
+  index?: number;
 };
 
 export type Newsletter = {

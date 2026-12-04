@@ -78,10 +78,15 @@ export const mapWordPressPageToHomepage = (page: WordPressPage): HomepageContent
 export const mapWordPressPostToTeamMember = (post: WordPressPost): TeamMember | null => {
   const marker = parseDataMarker<Omit<TeamMember, "name" | "image"> & { image?: string }>(post.content.rendered || "", "team");
   if (!marker) return null;
+  const role = marker.role ? decodeHtml(marker.role) : stripHtml(post.excerpt.rendered || "");
+  const departments = marker.departments || [];
+  const hasMarketingRole = /\bmarketing\s*&\s*communications\b/i.test(role);
   return {
     name: decodeHtml(post.title.rendered || post.slug),
-    role: marker.role || stripHtml(post.excerpt.rendered || ""),
-    departments: marker.departments || [],
+    role,
+    departments: hasMarketingRole && !departments.includes("marketing")
+      ? [...departments, "marketing"]
+      : departments,
     major: marker.major || "",
     image: getFeaturedMedia(post) || marker.image || null,
     linkedin: marker.linkedin || null,

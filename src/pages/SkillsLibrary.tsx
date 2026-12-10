@@ -6,6 +6,8 @@ import { WORKSHOP_PATH, workshop } from "@/data/claudeWorkshop";
 import { NOTES_PATH, notes } from "@/data/claudeWorkshopNotes";
 import workshopPoster from "@/assets/workshop-claude-poster.jpeg";
 import notesCover from "@/assets/notes-living-gallery.jpg";
+import casePoster from "@/assets/Events/Case_Competition_101.png";
+import { CASE_WORKSHOP_PATH } from "@/data/caseCompetition";
 import "@/styles/smc-reference.css";
 
 const SKILLS_URL =
@@ -92,11 +94,7 @@ const SkillsLibrary = () => {
     <div className="min-h-screen bg-smc-page">
       <Navbar />
       <main className="smc skills-page">
-        <p className="eyebrow">Claude skills library</p>
-        <h1 className="display">Make Claude work for you</h1>
-        <p className="muted lead">
-          Ready-made skills that turn Claude into a career coach, analyst, and study partner. Pick one, add it to Claude, and try it out.
-        </p>
+        <h1 className="display">SMC Skills Library</h1>
 
         <ul className="feature-list" aria-label="Start here">
           <li className="feature-card">
@@ -109,11 +107,20 @@ const SkillsLibrary = () => {
             />
             <div>
               <p className="eyebrow">Claude workshop · Start here</p>
-              <h2>{workshop.title}</h2>
+              <h2>Build with Claude</h2>
               <p>
                 With Prof. {workshop.instructor}, {workshop.affiliation}. A self-paced guide to building your AI digital twin and chief of staff: model choice, context engineering, dashboards, tool integrations and your first vibecoded app.
               </p>
               <Link className="btn" to={WORKSHOP_PATH}>Start here <span aria-hidden="true">→</span></Link>
+            </div>
+          </li>
+          <li className="feature-card">
+            <img src={casePoster} alt="" width={1066} height={1040} loading="lazy" />
+            <div>
+              <p className="eyebrow">Case competition workshop</p>
+              <h2>Case Competition 101</h2>
+              <p>Prepare with your team, analyze the case, and present a recommendation to judges.</p>
+              <Link className="btn" to={CASE_WORKSHOP_PATH} aria-label="Start Case Competition 101">Start here <span aria-hidden="true">→</span></Link>
             </div>
           </li>
           <li className="feature-card">
@@ -130,7 +137,7 @@ const SkillsLibrary = () => {
         </ul>
 
         <section className="card" aria-labelledby="how">
-          <h2 id="how" style={{ marginTop: 0 }}>How to add a skill</h2>
+          <h2 id="how" style={{ marginTop: 0 }}>How to add a Claude skill</h2>
           <ol className="steps">
             <li>Sign in at <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>.</li>
             <li>Go to Settings → Capabilities and turn on “Code execution and file creation”.</li>

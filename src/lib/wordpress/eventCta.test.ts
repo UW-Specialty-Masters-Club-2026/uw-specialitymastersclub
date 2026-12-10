@@ -12,9 +12,9 @@ const event = (id: number): SMCEvent => ({
   postUrl: `https://sites.uw.edu/smcommittee/${id}/`,
 });
 
-// The Claude Workshop card has no override: it shows its normal "Read more"
-// link to the WordPress post, not a Register button.
-assert.equal(getEventCta(event(219)), null);
+assert.equal(getEventCta(event(219))?.url, "/skills/claude-digital-twin");
+assert.equal(getEventCta({ ...event(-1), title: "Case Competition 101" })?.url, "/skills/case-competition-101");
+assert.equal(getEventCta({ ...event(300), title: "SMC Case Competition 101" })?.url, "/skills/case-competition-101");
 
 // Every other event keeps its normal "Read more" link too.
 assert.equal(getEventCta(event(220)), null);

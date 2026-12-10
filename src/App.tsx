@@ -13,6 +13,8 @@ import PdfReader from "./pages/PdfReader";
 import MeetTheTeam from "./pages/MeetTheTeam";
 import EventsPage from "./pages/EventsPage";
 import SkillsLibrary from "./pages/SkillsLibrary";
+import CaseCompetition from "./pages/CaseCompetition";
+import { CASE_WORKSHOP_PATH } from "./data/caseCompetition";
 import ClaudeWorkshop from "./pages/ClaudeWorkshop";
 import ClaudeWorkshopNotes from "./pages/ClaudeWorkshopNotes";
 import NotFound from "./pages/NotFound";
@@ -36,6 +38,7 @@ const App = () => (
           <Route path="/pdf-reader" element={<PdfReader />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/skills" element={<SkillsLibrary />} />
+          <Route path={CASE_WORKSHOP_PATH} element={<CaseCompetition />} />
           <Route path="/skills/claude-digital-twin" element={<ClaudeWorkshop />} />
           <Route path="/skills/claude-workshop-notes" element={<ClaudeWorkshopNotes />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -46,7 +46,7 @@ const Join = () => {
           variant="gold"
           size="lg"
           className="text-lg px-12 shadow-lg"
-          onClick={() => window.open('https://smcfoster.notion.site/3580984ab5b68069996bf623248354cb?pvs=105', '_blank')}
+          onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSekCfReuovgjQn6_mam6vEtbNgKqAfr1KGNo93SdhXmWBhTrg/viewform?usp=header', '_blank')}
         >
           Register Now
           <ArrowRight className="ml-2 h-5 w-5" />

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useWordPressHomepageQuery } from "@/lib/wordpress/hooks";
 import paccarHallAutumn from "@/assets/paccar-hall-autumn.png";
 
-const REGISTER_URL = "https://smcfoster.notion.site/3580984ab5b68069996bf623248354cb?pvs=105";
+const REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSekCfReuovgjQn6_mam6vEtbNgKqAfr1KGNo93SdhXmWBhTrg/viewform?usp=header";
 
 const Hero = () => {
   const { data } = useWordPressHomepageQuery();

@@ -3,7 +3,7 @@ import { useWordPressHomepageQuery } from "@/lib/wordpress/hooks";
 
 const LINKEDIN = "https://www.linkedin.com/company/uw-foster-specialty-masters-club/";
 const INSTAGRAM = "https://www.instagram.com/smclub_uw/";
-const REGISTER_URL = "https://smcfoster.notion.site/3580984ab5b68069996bf623248354cb?pvs=105";
+const REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSekCfReuovgjQn6_mam6vEtbNgKqAfr1KGNo93SdhXmWBhTrg/viewform?usp=header";
 
 const heading = "text-xs font-bold uppercase tracking-[0.14em] text-smc-gold mb-2";
 const link = "text-white underline";
